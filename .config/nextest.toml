@@ -10,3 +10,10 @@ failure-output = "immediate-final"
 
 [profile.ci.junit]
 path = "junit.xml"
+
+[profile.mutants]
+# cargo-mutants runs the suite once per mutant: the first failure already
+# means "caught", so stop there
+fail-fast = true
+# a mutant that only fails sometimes is caught, not flaky
+retries = 0

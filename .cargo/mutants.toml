@@ -1,0 +1,15 @@
+# cargo-mutants: checks that the tests fail when the code is wrong.
+# CI runs it on every PR's diff (.github/workflows/mutants.yml); run the same
+# thing locally with
+#   cargo mutants --in-diff <(git diff main...)
+# Results land in mutants.out/ (gitignored).
+
+# the same runner, lockfile discipline and no-retry policy as `just check-rust`
+test_tool = "nextest"
+additional_cargo_args = ["--locked"]
+additional_cargo_test_args = ["--profile", "mutants"]
+
+# the crate denies rustc lints (missing_docs, unused_results, ...); a mutant
+# that trips one is still a behavior change the tests must catch, and the
+# lints themselves are enforced by the regular CI job
+cap_lints = true
