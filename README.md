@@ -175,6 +175,17 @@ just fix      # apply automatic lint fixes, then format
 | `web/src/lib/schedule.ts`     | days, backlog order, behind schedule, placing tasks on days  |
 | `web/src/lib/tint.ts`         | project colours → readable text and selection colours        |
 
+PRs touching the Rust server also run
+[cargo-mutants](https://mutants.rs/) on the changed code: it fails when a
+mutated line (a `>` for `>=`, a deleted match arm, ...) still passes every
+test. To run it locally before pushing:
+
+```sh
+cargo mutants --in-diff <(git diff main...)
+```
+
+Missed mutants are listed in `mutants.out/missed.txt`.
+
 ## License
 
 eisenpaper is free to use and share under the
