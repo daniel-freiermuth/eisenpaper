@@ -8,3 +8,5 @@
 /dev-tasks.json
 # atomic-write temp files
 .*.json.tmp
+# cargo-mutants results (mutants.out, mutants.out.old)
+/mutants.out*
